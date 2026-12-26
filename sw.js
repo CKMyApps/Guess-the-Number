@@ -2,7 +2,7 @@
 'use strict';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = "ckmyapps-pwa-guess-the-number-" + SCOPE.pathname + ':';
-const CACHE = CACHE_PREFIX + "v1-42358224cec3";
+const CACHE = CACHE_PREFIX + "v2-42358224cec3";
 const SHELL = new URL('index.html', SCOPE).href;
 const STATIC = new Set(["index.html","manifest.webmanifest","icon-32.png","icon-180.png","icon-192.png","icon-512.png","style.css","game.js","number-machine.webp"].map(p => new URL(p, SCOPE).href));
 self.addEventListener('install', event => {
