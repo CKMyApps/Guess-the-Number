@@ -47,7 +47,8 @@
   }, {once:true});
 })();
 </script>
-<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263bb2"><title>Guess the Number</title><link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="style.css"></head>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#263bb2"><title>Guess the Number</title><link rel="icon" type="image/png" sizes="32x32" href="./icon-32.png"><link rel="apple-touch-icon" href="./icon-180.png"><link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="style.css"><meta name="apple-mobile-web-app-capable" content="yes">
+</head>
 <body><main><header><b class="brand"><span>CK</span> MY APPS</b><button id="settings">Settings</button></header>
 <div class="layout"><section class="game"><h1>Guess the<br> <i>Number</i></h1>
 <div id="menu"><button class="primary" id="start">New Game</button><button id="resume" disabled>Load Game</button><button id="how">Instructions</button></div>
@@ -59,4 +60,11 @@
 <p><strong>Web adaptation</strong><br><a href="https://ckmyapps.substack.com/" target="_blank" rel="noopener"><b class="mark">CK</b> Created By Christos A. Kazantzoglou</a></p></section><button id="close">Close</button></dialog><script src="game.js"></script><!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"9d9104cbb1cb4f1a93ffa1e0dade2a8f"}'></script>
 <!-- End Cloudflare Web Analytics -->
+<script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', { scope: './', updateViaCache: 'none' }).catch(() => {});
+  }, { once: true });
+}
+</script>
 </body></html>
